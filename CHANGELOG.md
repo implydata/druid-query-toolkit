@@ -1,5 +1,11 @@
 # druid-query-toolkit
 
+## 1.9.0
+
+### Minor Changes
+
+- 53ba08f: Parse the `|> SEARCH [target,] 'query'` pipe operator as `SqlSearchPipeOperator`, and unpipe it to `WHERE LOG_SEARCH(target, 'query')`
+
 ## 1.8.4
 
 ### Patch Changes
