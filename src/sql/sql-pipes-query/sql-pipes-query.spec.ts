@@ -654,6 +654,15 @@ describe('SqlPipesQuery', () => {
       );
     });
 
+    it('converts SEARCH to a LOG_SEARCH filter', () => {
+      expect(unpipe(`FROM t |> SEARCH 'xyz'`)).toEqual(
+        `SELECT * FROM t WHERE LOG_SEARCH(*, 'xyz')`,
+      );
+      expect(unpipe(`FROM t AS m |> WHERE x |> SEARCH m.*, ?`)).toEqual(
+        `SELECT * FROM t AS m WHERE x AND LOG_SEARCH(m.*, ?)`,
+      );
+    });
+
     it('folds a SELECT into the select list', () => {
       expect(unpipe(`FROM t |> WHERE x |> select a, b AS c`)).toEqual(
         `select a, b AS c FROM t WHERE x`,

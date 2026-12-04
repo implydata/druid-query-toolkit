@@ -32,3 +32,4 @@ export * from './sql-rename-pipe-operator';
 export * from './sql-as-pipe-operator';
 export * from './sql-distinct-pipe-operator';
 export * from './sql-join-pipe-operator';
+export * from './sql-search-pipe-operator';
