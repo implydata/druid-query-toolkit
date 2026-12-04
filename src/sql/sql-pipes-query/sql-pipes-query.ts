@@ -37,6 +37,7 @@ import { SqlFromClause, SqlOrderByClause, SqlOrderByExpression } from '../sql-cl
 import { SqlColumn } from '../sql-column/sql-column';
 import type { SqlExpression } from '../sql-expression';
 import { SqlFromQuery } from '../sql-from-query/sql-from-query';
+import { SqlFunction } from '../sql-function/sql-function';
 import type { SqlPipeOperator } from '../sql-pipe-operator';
 import {
   SqlAggregatePipeOperator,
@@ -48,6 +49,7 @@ import {
   SqlLimitPipeOperator,
   SqlOrderByPipeOperator,
   SqlRenamePipeOperator,
+  SqlSearchPipeOperator,
   SqlSelectPipeOperator,
   SqlSetPipeOperator,
   SqlUnionPipeOperator,
@@ -771,6 +773,14 @@ function applyPipeOperator(query: SqlQuery, pipeOperator: SqlPipeOperator, gap: 
     const starQuery = ensureStarQuery(query);
     if (starQuery.whereClause) return starQuery.addWhere(pipeOperator.getExpression());
     return starQuery.changeWhereClause(pipeOperator.whereClause).changeSpace('preWhereClause', gap);
+  }
+
+  if (pipeOperator instanceof SqlSearchPipeOperator) {
+    const logSearch = SqlFunction.simple('LOG_SEARCH', [
+      pipeOperator.target || SqlStar.PLAIN,
+      pipeOperator.query,
+    ]);
+    return applyPipeOperator(query, SqlWherePipeOperator.create(logSearch), gap);
   }
 
   if (pipeOperator instanceof SqlSelectPipeOperator) {

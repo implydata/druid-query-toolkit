@@ -987,6 +987,7 @@ PipeOperatorBody =
 / AsPipeOperator
 / DistinctPipeOperator
 / JoinPipeOperator
+/ SearchPipeOperator
 
 SelectPipeOperator = select:SelectClause
 {
@@ -1236,6 +1237,32 @@ DistinctPipeOperator = distinct:DistinctToken
 JoinPipeOperator = joinPart:SqlJoinPart
 {
   return new S.SqlJoinPipeOperator({ joinPart: joinPart });
+}
+
+SearchPipeOperator =
+  search:SearchToken
+  postSearch:_
+  target:((SqlStar / SqlColumn) _ "," _)?
+  query:(SearchStringLiteral / SqlPlaceholder)
+{
+  var value = {
+    query: query,
+    keywords: { search: search },
+    spacing: { postSearch: postSearch }
+  };
+
+  if (target) {
+    value.target = target[0];
+    value.spacing.preComma = target[1];
+    value.spacing.postComma = target[3];
+  }
+
+  return new S.SqlSearchPipeOperator(value);
+}
+
+SearchStringLiteral = lit:(SingleQuotedString / UnicodeString / CharsetString)
+{
+  return new S.SqlLiteral(lit);
 }
 
 // ------------------------------
@@ -2526,6 +2553,7 @@ ReturningToken = $("RETURNING"i !IdentifierPart)
 RollupToken = $("ROLLUP"i !IdentifierPart)
 RowToken = $("ROW"i !IdentifierPart)
 RowsToken = $("ROWS"i !IdentifierPart)
+SearchToken = $("SEARCH"i !IdentifierPart)
 SelectToken = $("SELECT"i !IdentifierPart)
 SetToken = $("SET"i !IdentifierPart)
 SomeToken = $("SOME"i !IdentifierPart)

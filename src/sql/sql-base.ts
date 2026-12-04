@@ -113,7 +113,8 @@ export type SqlTypeDesignator =
   | 'renamePipeOperator'
   | 'asPipeOperator'
   | 'distinctPipeOperator'
-  | 'joinPipeOperator';
+  | 'joinPipeOperator'
+  | 'searchPipeOperator';
 
 /**
  * The type designators of everything that extends SqlQueryBase. Lets code that sits above
@@ -176,6 +177,7 @@ export type KeywordName =
   | 'replace'
   | 'row'
   | 'rows'
+  | 'search'
   | 'select'
   | 'set'
   | 'symmetric'
@@ -209,6 +211,7 @@ export type SpaceName =
   | 'postColumn'
   | 'postColumnDeclarations'
   | 'postColumns'
+  | 'postComma'
   | 'postDecorator'
   | 'postDot'
   | 'postDoubleColon'
@@ -250,6 +253,7 @@ export type SpaceName =
   | 'postReplace'
   | 'postReplaceClause'
   | 'postRow'
+  | 'postSearch'
   | 'postSelect'
   | 'postSet'
   | 'postSets'
@@ -274,6 +278,7 @@ export type SpaceName =
   | 'preClusteredByClause'
   | 'preColon'
   | 'preColumns'
+  | 'preComma'
   | 'preDirection'
   | 'preDoubleColon'
   | 'preElse'
